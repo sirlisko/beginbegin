@@ -1,0 +1,33 @@
+---
+import photo from '../assets/photos/production.jpg';
+import { background } from '../lib/background';
+interface Props {
+  director: string;
+  writer: string;
+  costumes: string;
+}
+
+const { director, writer, costumes } = Astro.props;
+---
+
+<section
+  id="production"
+  class="box box--production"
+  style={await background(photo)}
+>
+  <div>
+    <h2>Production</h2>
+    <div>
+      <span>Director</span>
+      {director}
+    </div>
+    <div>
+      <span>Writer</span>
+      {writer}
+    </div>
+    <div>
+      <span>Costumes</span>
+      {costumes}
+    </div>
+  </div>
+</section>

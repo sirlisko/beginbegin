@@ -1,0 +1,27 @@
+---
+import photo from '../assets/photos/past-shows.jpg';
+import Layout from '../layouts/Layout.astro';
+import { background } from '../lib/background';
+---
+
+<Layout title="Page not found" description="This page does not exist.">
+  <main class="box" style={await background(photo)}>
+    <div>
+      <h1>Page not found</h1>
+      <div>
+        <a href="/">Back to begin:begin</a>
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  h1 {
+    margin: 0 0 2rem;
+    font-size: 3rem;
+  }
+
+  a {
+    color: inherit;
+  }
+</style>

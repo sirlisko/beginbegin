@@ -1,0 +1,21 @@
+---
+import photo from '../assets/photos/about.jpg';
+import { background } from '../lib/background';
+interface Props {
+  title: string;
+  text: string[];
+}
+
+const { title, text } = Astro.props;
+---
+
+<section id="about" class="box box--about" style={await background(photo)}>
+  <div>
+    <h2>{title}</h2>
+    <div class="box__text">
+      {text.map((paragraph) => (
+        <p>{paragraph}</p>
+      ))}
+    </div>
+  </div>
+</section>

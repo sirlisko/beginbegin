@@ -1,0 +1,60 @@
+---
+import { Font, getImage } from 'astro:assets';
+import photo from '../assets/photos/footer.jpg';
+import '../styles/layout.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title } = Astro.props;
+const description = Astro.props.description.replace(/\s+/g, ' ');
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const preview = await getImage({
+  src: photo,
+  width: 1048,
+  height: 550,
+  fit: 'cover',
+  format: 'jpg',
+});
+const fullTitle = `${title} | begin:begin`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="begin:begin" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(preview.src, Astro.site)} />
+    <meta property="og:image:width" content="1048" />
+    <meta property="og:image:height" content="550" />
+    <meta
+      property="og:image:alt"
+      content="Feast performed outdoors in front of an audience at dusk"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#b2f87a" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <Font cssVariable="--font-oswald" preload={[{ subset: 'latin' }]} />
+    <script
+      is:inline
+      defer
+      src="https://stats.sirlisko.com/script.js"
+      data-website-id="daaa9641-99ea-4efe-85f1-794be126ee9c"
+      data-domains="beginbegin.co.uk"
+    ></script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
