@@ -8,9 +8,10 @@ import CastDialog from './CastDialog.astro';
 
 interface Props {
   cast: CastMember[];
+  play: string;
 }
 
-const { cast } = Astro.props;
+const { cast, play } = Astro.props;
 const THUMBNAIL_WIDTH = 84;
 ---
 
@@ -42,7 +43,7 @@ const THUMBNAIL_WIDTH = 84;
   </div>
 </section>
 {cast.map((member, i) => (
-  <CastDialog id={`cast-${i}`} {...member} />
+  <CastDialog id={`cast-${i}`} play={play} {...member} />
 ))}
 
 <script>

@@ -5,9 +5,10 @@ import type { CastMember } from '../lib/sanity';
 
 interface Props extends CastMember {
   id: string;
+  play: string;
 }
 
-const { id, name, role, photo, bio, spotlight } = Astro.props;
+const { id, play, name, role, photo, bio, spotlight } = Astro.props;
 const PHOTO_WIDTH = 300;
 const CASTING_SITES: Record<string, string> = {
   'spotlight.com': 'Spotlight',
@@ -27,7 +28,7 @@ const profileSite = host && (CASTING_SITES[host] ?? host);
     {photo && (
       <Image
         src={photo.url}
-        alt=""
+        alt={`${name}, ${role} in ${play}`}
         width={PHOTO_WIDTH}
         height={Math.round((PHOTO_WIDTH * photo.height) / photo.width)}
       />
