@@ -14,7 +14,13 @@ const links = [
   <a class="logo" href="#top">
     <Image src={logo} alt="begin:begin" width={150} densities={[1, 2]} />
   </a>
-  <button class="hamburger" type="button" aria-controls="menu">
+  <button
+    class="hamburger"
+    type="button"
+    aria-label="Menu"
+    aria-controls="menu"
+    aria-expanded="false"
+  >
     <span></span>
   </button>
   <ul class="links" id="menu">
@@ -29,11 +35,18 @@ const links = [
 <script>
   const nav = document.querySelector<HTMLElement>('.navigation')!;
   const button = nav.querySelector('button')!;
+  const isOpen = () => button.getAttribute('aria-expanded') === 'true';
+  const setOpen = (open: boolean) =>
+    button.setAttribute('aria-expanded', String(open));
 
-  button.addEventListener('click', () => nav.toggleAttribute('data-open'));
+  button.addEventListener('click', () => setOpen(!isOpen()));
   nav.querySelector('ul')!.addEventListener('click', (event) => {
-    if ((event.target as Element).closest('a')) {
-      nav.removeAttribute('data-open');
+    if ((event.target as Element).closest('a')) setOpen(false);
+  });
+  nav.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && isOpen()) {
+      setOpen(false);
+      button.focus();
     }
   });
 </script>
@@ -78,6 +91,12 @@ const links = [
       display: none;
     }
 
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -10px;
+    }
+
     & span,
     & span::before,
     & span::after {
@@ -110,7 +129,7 @@ const links = [
     }
   }
 
-  [data-open] .hamburger {
+  .hamburger[aria-expanded='true'] {
     & span {
       transform: rotate(45deg);
     }
@@ -133,10 +152,14 @@ const links = [
     top: 70px;
     list-style: none;
     transform: translateY(calc(-100% - 70px));
-    transition: transform 0.5s cubic-bezier(0.77, 0.2, 0.05, 1);
+    visibility: hidden;
+    transition:
+      transform 0.5s cubic-bezier(0.77, 0.2, 0.05, 1),
+      visibility 0.5s;
 
     @media (min-width: 675px) {
       transform: none;
+      visibility: visible;
       display: flex;
       position: relative;
       top: 0;
@@ -186,7 +209,8 @@ const links = [
     }
   }
 
-  [data-open] .links {
+  .hamburger[aria-expanded='true'] + .links {
     transform: none;
+    visibility: visible;
   }
 </style>

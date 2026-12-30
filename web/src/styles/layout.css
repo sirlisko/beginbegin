@@ -6,7 +6,21 @@
 
 html {
   font-family: var(--font-oswald);
-  scroll-behavior: smooth;
+
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-black);
+  box-shadow: 0 0 0 6px var(--color-white);
 }
 
 html:has(dialog[open]) {

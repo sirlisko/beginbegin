@@ -37,6 +37,12 @@ const { title, subtitle, trailer, nextShow } = Astro.props;
   )}
 </section>
 
+<script>
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelector<HTMLVideoElement>('.video')!.pause();
+  }
+</script>
+
 <style>
   .hero {
     height: 100svh;
