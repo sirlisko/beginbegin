@@ -34,6 +34,12 @@ body {
   margin: 0;
 }
 
+/* The rotated panels stick out sideways on narrow screens. */
+main,
+footer {
+  overflow-x: clip;
+}
+
 button {
   font: inherit;
   color: inherit;
