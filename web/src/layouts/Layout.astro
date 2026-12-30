@@ -1,23 +1,16 @@
 ---
-import { Font, getImage } from 'astro:assets';
-import photo from '../assets/photos/footer.jpg';
+import { Font } from 'astro:assets';
+import preview from '../assets/social-preview.jpg';
 import '../styles/layout.css';
 
 interface Props {
   title: string;
   description: string;
+  noindex?: boolean;
 }
 
-const { title } = Astro.props;
-const description = Astro.props.description.replace(/\s+/g, ' ');
+const { title, description, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const preview = await getImage({
-  src: photo,
-  width: 1048,
-  height: 550,
-  fit: 'cover',
-  format: 'jpg',
-});
 const fullTitle = `${title} | begin:begin`;
 ---
 
@@ -32,16 +25,21 @@ const fullTitle = `${title} | begin:begin`;
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="begin:begin" />
+    <meta property="og:locale" content="en_GB" />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL(preview.src, Astro.site)} />
-    <meta property="og:image:width" content="1048" />
-    <meta property="og:image:height" content="550" />
+    <meta property="og:image:width" content={String(preview.width)} />
+    <meta property="og:image:height" content={String(preview.height)} />
     <meta
       property="og:image:alt"
-      content="Feast performed outdoors in front of an audience at dusk"
+      content="Feast, a play in one cooking: five actors in white dresses around a kitchen table on stage"
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="canonical" href={canonical} />
+    {noindex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <link rel="canonical" href={canonical} />
+    )}
     <meta name="theme-color" content="#b2f87a" />
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/favicon.png" />

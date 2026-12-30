@@ -7,6 +7,7 @@ import logo from '../assets/logo.png';
 import parrabbola from '../assets/parrabbola.png';
 import photo from '../assets/photos/footer.jpg';
 import { background } from '../lib/background';
+import { FACEBOOK, INSTAGRAM } from '../lib/social';
 ---
 
 <footer class="box box--footer" style={await background(photo)}>
@@ -29,7 +30,7 @@ import { background } from '../lib/background';
     </p>
     <p>
       <a
-        href="https://www.instagram.com/beginbegintheatre/"
+        href={INSTAGRAM}
         aria-label="begin:begin on Instagram"
         target="_blank"
         rel="noopener"
@@ -37,7 +38,7 @@ import { background } from '../lib/background';
         <InstagramIcon />
       </a>
       <a
-        href="https://www.facebook.com/beginbegintheatre"
+        href={FACEBOOK}
         aria-label="begin:begin on Facebook"
         target="_blank"
         rel="noopener"
