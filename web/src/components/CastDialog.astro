@@ -8,7 +8,7 @@ interface Props extends CastMember {
 }
 
 const { id, name, role, photo, bio, spotlight } = Astro.props;
-const PHOTO_WIDTH = 100;
+const PHOTO_WIDTH = 300;
 const CASTING_SITES: Record<string, string> = {
   'spotlight.com': 'Spotlight',
   'mandy.com': 'Mandy',
@@ -18,52 +18,84 @@ const profileSite = host && (CASTING_SITES[host] ?? host);
 ---
 
 <dialog id={id} aria-labelledby={`${id}-name`}>
+  <form method="dialog">
+    <button class="close" aria-label="Close">
+      <CloseIcon />
+    </button>
+  </form>
   <div class="content">
-    <form method="dialog">
-      <button class="close" aria-label="Close">
-        <CloseIcon />
-      </button>
-    </form>
-    <div class="header">
-      {photo && (
-        <Image
-          src={photo.url}
-          alt=""
-          width={PHOTO_WIDTH}
-          height={Math.round((PHOTO_WIDTH * photo.height) / photo.width)}
-          densities={[1, 2, 3]}
-        />
-      )}
-      <div>
-        <div class="name" id={`${id}-name`}>
-          {name}
-        </div>
-        <div class="role">{role}</div>
-      </div>
-    </div>
-    {bio?.map((paragraph) => (
-      <p>{paragraph}</p>
-    ))}
-    {spotlight && (
-      <a href={spotlight} target="_blank" rel="noopener">
-        {name} on {profileSite}
-      </a>
+    {photo && (
+      <Image
+        src={photo.url}
+        alt=""
+        width={PHOTO_WIDTH}
+        height={Math.round((PHOTO_WIDTH * photo.height) / photo.width)}
+      />
     )}
+    <div class="bio">
+      <h2 id={`${id}-name`}>{name}</h2>
+      <p class="role">{role}</p>
+      {bio?.map((paragraph) => (
+        <p>{paragraph}</p>
+      ))}
+      {spotlight && (
+        <a href={spotlight} target="_blank" rel="noopener">
+          {name} on {profileSite}
+        </a>
+      )}
+    </div>
   </div>
 </dialog>
 
 <style>
   dialog {
+    width: min(900px, 100% - 2rem);
+    max-width: none;
+    max-height: calc(100% - 2rem);
     padding: 0;
     border: 0;
     color: inherit;
-    background-color: var(--color-accent);
+    background: var(--color-accent);
     box-shadow: 0 0 2.5rem rgb(0 0 0 / 50%);
-    max-width: min(700px, 100%);
-    max-height: 100%;
 
     &::backdrop {
-      background-color: rgb(0 0 0 / 70%);
+      background: rgb(0 0 0 / 75%);
+    }
+  }
+
+  .content {
+    display: grid;
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: start;
+    padding: 2.5rem;
+
+    @media (max-width: 720px) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+      padding: 1.75rem 1.5rem;
+    }
+
+    & img {
+      width: 100%;
+      height: auto;
+      border: 8px solid var(--color-white);
+      transform: rotate(-3deg);
+
+      @media (max-width: 720px) {
+        width: 60%;
+      }
+    }
+  }
+
+  .bio {
+    display: grid;
+    gap: 0.75rem;
+    font-size: 1.1875rem;
+    line-height: 1.5;
+
+    @media (min-width: 721px) {
+      padding-right: 2rem;
     }
 
     & a {
@@ -71,40 +103,29 @@ const profileSite = host && (CASTING_SITES[host] ?? host);
     }
   }
 
-  .content {
-    padding: 2.5rem;
-  }
-
-  .header {
-    display: flex;
-    align-items: center;
-
-    & img {
-      margin-right: 1rem;
-    }
-  }
-
-  .name {
-    font-size: 2rem;
+  h2 {
+    padding: 0;
   }
 
   .role {
-    font-size: 1.5rem;
+    font-size: 1.5625rem;
+    line-height: 1.2;
   }
 
   .close {
     position: absolute;
-    top: 0.5rem;
-    right: 0.5rem;
-    cursor: pointer;
-    border: 0;
+    top: 0.625rem;
+    right: 0.625rem;
+    z-index: 1;
     padding: 0.75rem;
+    border: 0;
     background: none;
+    cursor: pointer;
 
     & svg {
       display: block;
-      width: 1.25rem;
-      height: 1.25rem;
+      width: 1.5rem;
+      height: 1.5rem;
     }
 
     & :global(g) {
