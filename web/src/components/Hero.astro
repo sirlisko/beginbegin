@@ -20,8 +20,10 @@ const { title, subtitle, trailer, nextShow } = Astro.props;
     <source src={video} type="video/mp4" />
   </video>
   <div>
-    <h1>{title}</h1>
-    <p class="subtitle">{subtitle}</p>
+    <h1>
+      <span class="title">{title}</span>{' '}
+      <span class="subtitle">{subtitle}</span>
+    </h1>
     {trailer && (
       <a href={trailer} class="trailer" target="_blank" rel="noopener">
         <PlayIcon />
@@ -78,10 +80,15 @@ const { title, subtitle, trailer, nextShow } = Astro.props;
   }
 
   h1 {
+    margin: 0;
+    font-size: inherit;
+  }
+
+  .title {
     position: relative;
     isolation: isolate;
+    display: block;
     width: fit-content;
-    margin: 0;
     padding: 0.02em 0.17em 0.12em;
     font-size: clamp(8.5rem, 17vw, 14.5rem);
     line-height: 1.05;
@@ -99,6 +106,7 @@ const { title, subtitle, trailer, nextShow } = Astro.props;
 
   .subtitle {
     position: relative;
+    display: block;
     width: fit-content;
     margin: 0.875rem 0 0 1.125rem;
     padding: 0.25rem 0.875rem 0.375rem;
