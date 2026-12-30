@@ -1,7 +1,8 @@
 [build]
   base = "web/"
   command = "npm run build"
-  publish = "dist"
+  # Relative to the repo root: this site predates base-relative publish paths.
+  publish = "web/dist"
 
 [build.environment]
   NODE_VERSION = "24"
