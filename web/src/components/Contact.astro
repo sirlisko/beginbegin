@@ -1,0 +1,104 @@
+<section id="contact" class="box box--contact">
+  <div>
+    <h2>Contact Us</h2>
+    <div>
+      <form
+        name="contact"
+        method="post"
+        data-netlify="true"
+        data-netlify-honeypot="bot-field"
+      >
+        <input type="hidden" name="form-name" value="contact" />
+        <p hidden>
+          <label>
+            Don’t fill this out: <input name="bot-field" />
+          </label>
+        </p>
+        <p>
+          <label>
+            Name:
+            <br />
+            <input type="text" name="name" required />
+          </label>
+        </p>
+        <p>
+          <label>
+            Email:
+            <br />
+            <input type="email" name="email" required />
+          </label>
+        </p>
+        <p>
+          <label>
+            Message:
+            <br />
+            <textarea name="message"></textarea>
+          </label>
+        </p>
+        <p>
+          <button type="submit">Send</button>
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('form[name="contact"]')!;
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    await fetch('/', {
+      method: 'POST',
+      body: new URLSearchParams(new FormData(form) as never),
+    });
+    alert('thank you!');
+  });
+</script>
+
+<style>
+  section > div {
+    width: 100%;
+  }
+
+  input,
+  textarea {
+    padding: 12px;
+    margin: 6px 0 4px;
+    border: 1px solid #ccc;
+    background: #fafafa;
+    border-radius: 2px;
+    width: 100%;
+  }
+
+  input {
+    max-width: 500px;
+  }
+
+  textarea {
+    max-width: 700px;
+    height: 100px;
+  }
+
+  button {
+    background: #fff;
+    color: inherit;
+    cursor: pointer;
+    border: 2px solid currentColor;
+    padding: 0.75rem 0;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    display: block;
+    width: 160px;
+    font-size: 14px;
+    transition: all 0.4s ease-in-out;
+
+    &:hover {
+      font-weight: bold;
+    }
+  }
+
+  p {
+    margin: 0 auto 1rem;
+  }
+</style>

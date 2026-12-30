@@ -1,0 +1,134 @@
+---
+import type { Show } from '../lib/sanity';
+import ShowItem from './ShowItem.astro';
+
+interface Props {
+  title: string;
+  subtitle: string;
+  trailer: string | null;
+  nextShow?: Show;
+}
+
+const { title, subtitle, trailer, nextShow } = Astro.props;
+---
+
+<section class="hero">
+  <video class="video" playsinline autoplay muted loop>
+    <source src="/hero.mp4" type="video/mp4" />
+  </video>
+  <h1 class="title">
+    {title}
+    <span>{subtitle}</span>
+  </h1>
+  {(nextShow || trailer) && (
+    <div class="banner">
+      {nextShow && (
+        <div class="next">
+          <h2>Next Show</h2>
+          <ShowItem show={nextShow} />
+        </div>
+      )}
+      {trailer && (
+        <a href={trailer} class="trailer" target="_blank" rel="noopener">
+          Watch our trailer!
+        </a>
+      )}
+    </div>
+  )}
+</section>
+
+<style>
+  .hero {
+    height: 100svh;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .title {
+    position: absolute;
+    z-index: 3;
+    top: 50%;
+    left: 10%;
+    transform: translateY(-50%);
+    font-size: 8rem;
+    margin: 0;
+
+    &::before {
+      content: '';
+      height: 80%;
+      width: 120%;
+      background-color: var(--color-accent--transparent);
+      position: absolute;
+      margin-left: -10%;
+      opacity: 0.9;
+      z-index: -1;
+      transform: rotate(-5deg);
+    }
+
+    & span {
+      font-size: 2rem;
+      display: block;
+      border-bottom: 0.25rem solid var(--color-accent);
+    }
+  }
+
+  .banner {
+    position: absolute;
+    bottom: 5vh;
+    z-index: 100;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.5rem;
+  }
+
+  .next {
+    @media (max-width: 449px) {
+      display: none;
+    }
+
+    & :global(span) {
+      display: block;
+    }
+
+    & h2 {
+      padding: 0;
+      margin-bottom: 0;
+
+      &::before {
+        content: '';
+        height: 120%;
+        width: 120%;
+        top: 0;
+        background-color: var(--color-accent--transparent);
+        position: absolute;
+        margin-left: -10%;
+        opacity: 0.9;
+        z-index: -1;
+        transform: rotate(-5deg);
+      }
+    }
+  }
+
+  .trailer {
+    background-color: var(--color-accent--transparent);
+    margin: 1rem auto -2rem;
+    padding: 0.5rem;
+    color: black;
+    display: block;
+    text-align: center;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+</style>

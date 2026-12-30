@@ -1,0 +1,41 @@
+---
+import type { CastMember } from '../lib/sanity';
+import CastDialog from './CastDialog.astro';
+
+interface Props {
+  cast: CastMember[];
+}
+
+const { cast } = Astro.props;
+---
+
+<section id="cast" class="box--cast">
+  <div class="rotate">
+    <h2>Cast</h2>
+    <div class="rotate--alt">
+      {cast.map(({ name, role }, i) => (
+        <button type="button" data-dialog={`cast-${i}`}>
+          <span>{role}</span>
+          {name}
+        </button>
+      ))}
+    </div>
+  </div>
+</section>
+{cast.map((member, i) => (
+  <CastDialog id={`cast-${i}`} {...member} />
+))}
+
+<script>
+  document
+    .querySelectorAll<HTMLButtonElement>('[data-dialog]')
+    .forEach((button) => {
+      const dialog = document.getElementById(
+        button.dataset.dialog!,
+      ) as HTMLDialogElement;
+      button.addEventListener('click', () => dialog.showModal());
+      dialog.addEventListener('click', (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+    });
+</script>

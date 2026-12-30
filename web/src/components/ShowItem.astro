@@ -1,0 +1,22 @@
+---
+import type { Show } from '../lib/sanity';
+
+interface Props {
+  show: Show;
+}
+
+const { show } = Astro.props;
+---
+
+<div>
+  {show.title}
+  <span>{[show.where, show.when].filter(Boolean).join(', ')}</span>
+  {show.tickets && (
+    <span>
+      Tickets here:{' '}
+      <a href={show.tickets} target="_blank" rel="noopener">
+        {show.tickets}
+      </a>
+    </span>
+  )}
+</div>

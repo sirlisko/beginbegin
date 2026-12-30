@@ -1,0 +1,113 @@
+---
+import { Image } from 'astro:assets';
+import FacebookIcon from '../assets/icons/facebook.svg';
+import InstagramIcon from '../assets/icons/instagram.svg';
+import logo from '../assets/logo.png';
+import parrabbola from '../assets/parrabbola.png';
+---
+
+<footer class="box box--footer">
+  <div class="footer">
+    <h2>Presented By</h2>
+    <div class="presented">
+      <Image src={parrabbola} alt="" width={250} densities={[1, 1.6]} />
+      <div class="logo">
+        <Image src={logo} alt="" width={250} densities={[1, 1.2]} />
+      </div>
+    </div>
+    <p>
+      Photos by <b>Dawid Linkowski</b>, <b>Rachel Cole-Wilkin</b>,{' '}
+      <b>Sebastian Gora</b>
+    </p>
+    <p>
+      <a
+        href="https://www.instagram.com/beginbegintheatre/"
+        target="_blank"
+        rel="noopener"
+      >
+        <InstagramIcon />
+      </a>
+      <a
+        href="https://www.facebook.com/beginbegintheatre"
+        target="_blank"
+        rel="noopener"
+      >
+        <FacebookIcon />
+      </a>
+    </p>
+  </div>
+  <p class="credits">
+    Made with ♥ by <a href="https://sirlisko.com">Luca Lischetti (@sirLisko)</a>
+  </p>
+</footer>
+
+<style>
+  .footer {
+    text-align: center;
+
+    @media (max-width: 449px) {
+      background: var(--color-accent);
+      padding: 1rem;
+    }
+
+    & h2 {
+      padding-left: 0;
+    }
+
+    & p + p {
+      margin: 0 auto 0.5rem;
+    }
+
+    & svg {
+      height: 3rem;
+      width: 3rem;
+      fill: var(--color-black);
+    }
+  }
+
+  .presented {
+    background: none !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    & img {
+      max-width: 250px;
+      height: auto;
+    }
+  }
+
+  .logo {
+    background: var(--color-paper) !important;
+    padding: 0 0.5rem !important;
+    margin-top: 1rem;
+
+    & img {
+      background: var(--color-paper);
+      transform: rotate(-5deg);
+    }
+  }
+
+  .credits {
+    position: absolute;
+    bottom: -5px;
+
+    & a {
+      color: currentColor;
+      font-weight: bold;
+    }
+
+    &::before {
+      content: '';
+      height: 110%;
+      width: 120%;
+      background-color: var(--color-accent--transparent);
+      position: absolute;
+      margin-left: -10%;
+      opacity: 0.9;
+      z-index: -1;
+      top: 0;
+      left: 0;
+    }
+  }
+</style>

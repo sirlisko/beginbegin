@@ -1,0 +1,15 @@
+---
+interface Props {
+  title: string | null;
+  snippet: string[];
+}
+
+const { title, snippet } = Astro.props;
+---
+
+<section class="box box--reviews">
+  {snippet.map((review) => (
+    <div>“{review}”</div>
+  ))}
+  {title && <span>{title}</span>}
+</section>

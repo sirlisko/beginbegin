@@ -1,0 +1,37 @@
+---
+import Cast from '../components/Cast.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Manifesto from '../components/Manifesto.astro';
+import Production from '../components/Production.astro';
+import Reviews from '../components/Reviews.astro';
+import Shows from '../components/Shows.astro';
+import Layout from '../layouts/Layout.astro';
+import { getContent } from '../lib/sanity';
+
+const { settings, shows, review, production, cast, manifesto } =
+  await getContent();
+const nextShows = shows.filter((show) => show.startedAt);
+const pastShows = shows.filter((show) => !show.startedAt);
+---
+
+<Layout title={settings.title} description={settings.description}>
+  <Header />
+  <main>
+    <Hero {...settings} nextShow={nextShows[0]} />
+    <section id="projects" class="box box--description">
+      <div>
+        <div>{settings.description}</div>
+      </div>
+    </section>
+    <Reviews {...review} />
+    <Shows next={nextShows} past={pastShows} />
+    <Production {...production} />
+    <Cast cast={cast} />
+    <Manifesto {...manifesto} />
+    <Contact />
+  </main>
+  <Footer />
+</Layout>

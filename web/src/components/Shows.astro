@@ -1,0 +1,30 @@
+---
+import type { Show } from '../lib/sanity';
+import ShowItem from './ShowItem.astro';
+
+interface Props {
+  next: Show[];
+  past: Show[];
+}
+
+const { next, past } = Astro.props;
+---
+
+{next.length > 0 && (
+  <section class="box box--next-shows">
+    <div class="rotate">
+      <h2>Next shows</h2>
+      {next.map((show) => (
+        <ShowItem show={show} />
+      ))}
+    </div>
+  </section>
+)}
+<section class="box box--past-shows">
+  <div>
+    <h2>Past shows</h2>
+    {past.map((show) => (
+      <ShowItem show={show} />
+    ))}
+  </div>
+</section>
