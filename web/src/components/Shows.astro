@@ -1,5 +1,8 @@
 ---
 import type { Show } from '../lib/sanity';
+import nextPhoto from '../assets/photos/next-shows.jpg';
+import pastPhoto from '../assets/photos/past-shows.jpg';
+import { background } from '../lib/background';
 import ShowItem from './ShowItem.astro';
 
 interface Props {
@@ -8,10 +11,11 @@ interface Props {
 }
 
 const { next, past } = Astro.props;
+const nextBackground = next.length > 0 && (await background(nextPhoto));
 ---
 
 {next.length > 0 && (
-  <section class="box box--next-shows">
+  <section class="box box--next-shows" style={nextBackground}>
     <div class="rotate">
       <h2>Next shows</h2>
       {next.map((show) => (
@@ -20,7 +24,7 @@ const { next, past } = Astro.props;
     </div>
   </section>
 )}
-<section class="box box--past-shows">
+<section class="box box--past-shows" style={await background(pastPhoto)}>
   <div>
     <h2>Past shows</h2>
     {past.map((show) => (

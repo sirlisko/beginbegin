@@ -1,4 +1,6 @@
 ---
+import photo from '../assets/photos/cast.jpg';
+import { background } from '../lib/background';
 import type { CastMember } from '../lib/sanity';
 import CastDialog from './CastDialog.astro';
 
@@ -9,7 +11,7 @@ interface Props {
 const { cast } = Astro.props;
 ---
 
-<section id="cast" class="box--cast">
+<section id="cast" class="box--cast" style={await background(photo)}>
   <div class="rotate">
     <h2>Cast</h2>
     <div class="rotate--alt">

@@ -1,4 +1,6 @@
 ---
+import photo from '../assets/photos/footer.jpg';
+import { background } from '../lib/background';
 import { Image } from 'astro:assets';
 import FacebookIcon from '../assets/icons/facebook.svg';
 import InstagramIcon from '../assets/icons/instagram.svg';
@@ -6,7 +8,7 @@ import logo from '../assets/logo.png';
 import parrabbola from '../assets/parrabbola.png';
 ---
 
-<footer class="box box--footer">
+<footer class="box box--footer" style={await background(photo)}>
   <div class="footer">
     <h2>Presented By</h2>
     <div class="presented">

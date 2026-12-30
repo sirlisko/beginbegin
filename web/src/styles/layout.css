@@ -121,8 +121,6 @@ h2 {
 }
 
 .box--description {
-  background-image: url('../assets/photos/description.jpg');
-
   & > div > div {
     @media (max-width: 449px) {
       transform: none;
@@ -131,7 +129,6 @@ h2 {
 }
 
 .box--reviews {
-  background-image: url('../assets/photos/reviews.jpg');
   flex-direction: column;
 
   @media (min-width: 450px) {
@@ -170,21 +167,7 @@ h2 {
   }
 }
 
-.box--past-shows {
-  background-image: url('../assets/photos/past-shows.jpg');
-}
-
-.box--next-shows {
-  background-image: url('../assets/photos/next-shows.jpg');
-}
-
-.box--production {
-  background-image: url('../assets/photos/production.jpg');
-}
-
 .box--cast {
-  background-image: url('../assets/photos/cast.jpg');
-
   & > div {
     max-width: 900px;
     font-size: 2rem;
@@ -220,8 +203,6 @@ h2 {
 }
 
 .box--about {
-  background-image: url('../assets/photos/about.jpg');
-
   @media (max-width: 449px) {
     background-position: right;
   }
@@ -232,11 +213,9 @@ h2 {
 }
 
 .box--contact {
-  background-image: url('../assets/photos/contact.jpg');
   flex-direction: column;
 }
 
 .box--footer {
-  background-image: url('../assets/photos/footer.jpg');
   flex-direction: column;
 }

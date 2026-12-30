@@ -1,4 +1,6 @@
 ---
+import photo from '../assets/photos/production.jpg';
+import { background } from '../lib/background';
 interface Props {
   director: string;
   writer: string;
@@ -8,7 +10,11 @@ interface Props {
 const { director, writer, costumes } = Astro.props;
 ---
 
-<section id="production" class="box box--production">
+<section
+  id="production"
+  class="box box--production"
+  style={await background(photo)}
+>
   <div>
     <h2>Production</h2>
     <div>
