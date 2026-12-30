@@ -34,14 +34,14 @@ const { director, writer, costumes } = Astro.props;
 
 <style>
   .production {
-    align-items: flex-end;
-
-    @media (min-width: 721px) {
-      min-height: max(100svh, 50rem);
-    }
-
     @media (max-width: 1000px) {
       --focus: 30% 8%;
+    }
+  }
+
+  .panel {
+    @media (min-width: 721px) {
+      width: min(430px, 100%);
     }
   }
 </style>
