@@ -5,23 +5,25 @@ import { background } from '../lib/background';
 ---
 
 <Layout title="Page not found" description="This page does not exist." noindex>
-  <main class="box" style={await background(photo)}>
-    <div>
+  <main class="box box--right" style={await background(photo)}>
+    <div class="panel panel--alt">
       <h1>Page not found</h1>
-      <div>
+      <p class="card">
         <a href="/">Back to begin:begin</a>
-      </div>
+      </p>
     </div>
   </main>
 </Layout>
 
 <style>
   h1 {
-    margin: 0 0 2rem;
+    margin: 0;
+    padding: 0 0 1.25rem 1.5rem;
     font-size: 3rem;
+    line-height: 1.1;
   }
 
-  a {
-    color: inherit;
+  .card {
+    font-size: 1.5rem;
   }
 </style>

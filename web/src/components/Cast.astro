@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import PlusIcon from '../assets/icons/plus.svg';
 import photo from '../assets/photos/cast.jpg';
 import { background } from '../lib/background';
 import type { CastMember } from '../lib/sanity';
@@ -6,26 +8,42 @@ import CastDialog from './CastDialog.astro';
 
 interface Props {
   cast: CastMember[];
+  play: string;
 }
 
-const { cast } = Astro.props;
+const { cast, play } = Astro.props;
+const THUMBNAIL_WIDTH = 84;
 ---
 
-<section id="cast" class="box--cast" style={await background(photo)}>
-  <div class="rotate">
+<section id="cast" class="box cast" style={await background(photo)}>
+  <div class="panel panel--alt">
     <h2>Cast</h2>
-    <div class="rotate--alt">
-      {cast.map(({ name, role }, i) => (
+    <div class="people">
+      {cast.map(({ name, role, photo }, i) => (
         <button type="button" data-dialog={`cast-${i}`}>
-          <span>{role}</span>
-          {name}
+          {photo && (
+            <Image
+              src={photo.url}
+              alt=""
+              width={THUMBNAIL_WIDTH}
+              height={Math.round(
+                (THUMBNAIL_WIDTH * photo.height) / photo.width,
+              )}
+              densities={[1, 2, 3]}
+            />
+          )}
+          <span>
+            {role}
+            <b>{name}</b>
+          </span>
+          <PlusIcon />
         </button>
       ))}
     </div>
   </div>
 </section>
 {cast.map((member, i) => (
-  <CastDialog id={`cast-${i}`} {...member} />
+  <CastDialog id={`cast-${i}`} play={play} {...member} />
 ))}
 
 <script>
@@ -41,3 +59,99 @@ const { cast } = Astro.props;
       });
     });
 </script>
+
+<style>
+  .cast {
+    --focus: 50% 0;
+
+    align-items: flex-end;
+    justify-content: center;
+    min-height: max(100svh, 50rem);
+    padding-bottom: 4.5rem;
+
+    @media (max-width: 1000px) {
+      --focus: 42% 0;
+    }
+
+    @media (max-width: 720px) {
+      min-height: 0;
+      padding-top: 310px;
+      padding-bottom: 3.5rem;
+
+      &::before {
+        height: 390px;
+      }
+    }
+  }
+
+  .panel {
+    --tilt: -1.2deg;
+
+    @media (min-width: 721px) {
+      width: min(1090px, 100%);
+      padding: 1.625rem 2.125rem 2.25rem;
+    }
+
+    @media (max-width: 720px) {
+      --tilt: 1deg;
+    }
+  }
+
+  .people {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.875rem;
+
+    @media (max-width: 1000px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (max-width: 720px) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.625rem;
+    }
+  }
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 100px;
+    padding: 0 1rem 0 0;
+    border: 0;
+    background: var(--color-accent);
+    font-size: 1.0625rem;
+    line-height: 1.3;
+    text-align: left;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--color-white);
+    }
+
+    & img {
+      flex: none;
+      width: 84px;
+      height: 100px;
+      object-fit: cover;
+      object-position: 50% 12%;
+    }
+
+    & span {
+      flex: 1;
+    }
+
+    & b {
+      display: block;
+      font-size: 1.6875rem;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    & svg {
+      flex: none;
+      width: 22px;
+      height: 22px;
+    }
+  }
+</style>

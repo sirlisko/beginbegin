@@ -1,7 +1,9 @@
 :root {
   --color-black: #222;
   --color-white: #fff;
-  --color-paper: rgb(255 255 255 / 85%);
+  --color-stage: #12140f;
   --color-accent: #b1fc72;
-  --color-accent--transparent: #b1fc72d9;
+  --color-accent--transparent: #b1fc72de;
+  --shadow: 0 4px 14px rgb(0 0 0 / 22%);
+  --gutter: max(clamp(1rem, 6vw, 5.5rem), (100vw - 1400px) / 2);
 }

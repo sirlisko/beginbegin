@@ -8,7 +8,7 @@ export default defineConfig({
       provider: fontProviders.google(),
       name: 'Oswald',
       cssVariable: '--font-oswald',
-      weights: [400],
+      weights: [400, 500, 700],
       styles: ['normal'],
       subsets: ['latin', 'latin-ext'],
       fallbacks: ['sans-serif'],

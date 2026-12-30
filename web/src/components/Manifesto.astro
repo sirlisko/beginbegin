@@ -9,13 +9,58 @@ interface Props {
 const { title, text } = Astro.props;
 ---
 
-<section id="about" class="box box--about" style={await background(photo)}>
-  <div>
+<section id="about" class="box about" style={await background(photo)}>
+  <div class="panel">
     <h2>{title}</h2>
-    <div class="box__text">
+    <div class="card">
       {text.map((paragraph) => (
         <p>{paragraph}</p>
       ))}
     </div>
   </div>
 </section>
+
+<style>
+  .about {
+    @media (max-width: 1000px) {
+      --focus: 74% 8%;
+    }
+  }
+
+  .panel {
+    --tilt: 2deg;
+
+    @media (min-width: 721px) {
+      width: min(740px, 100%);
+    }
+
+    @media (max-width: 720px) {
+      --tilt: 1deg;
+    }
+  }
+
+  h2 {
+    padding-bottom: 1.75rem;
+
+    @media (max-width: 720px) {
+      padding-bottom: 0.875rem;
+    }
+  }
+
+  .card {
+    display: grid;
+    gap: 0.6875rem;
+    padding: 1.625rem 2rem;
+    line-height: 1.5;
+
+    @media (max-width: 720px) {
+      padding: 1.125rem;
+    }
+  }
+
+  p:last-child {
+    font-size: 2.125rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+</style>

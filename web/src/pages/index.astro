@@ -1,7 +1,7 @@
 ---
-import photo from '../assets/photos/description.jpg';
 import Cast from '../components/Cast.astro';
 import Contact from '../components/Contact.astro';
+import Description from '../components/Description.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
@@ -11,7 +11,6 @@ import Reviews from '../components/Reviews.astro';
 import Shows from '../components/Shows.astro';
 import StructuredData from '../components/StructuredData.astro';
 import Layout from '../layouts/Layout.astro';
-import { background } from '../lib/background';
 import { getContent } from '../lib/sanity';
 
 const { settings, shows, review, production, cast, manifesto } =
@@ -27,19 +26,11 @@ const description = `Six of Shakespeare’s women step off the page and meet for
   <Header />
   <main>
     <Hero {...settings} nextShow={nextShows[0]} />
-    <section
-      id="projects"
-      class="box box--description"
-      style={await background(photo)}
-    >
-      <div>
-        <div>{settings.description}</div>
-      </div>
-    </section>
+    <Description text={settings.description} />
     <Reviews {...review} />
     <Shows next={nextShows} past={pastShows} />
     <Production {...production} />
-    <Cast cast={cast} />
+    <Cast cast={cast} play={settings.title} />
     <Manifesto {...manifesto} />
     <Contact />
   </main>

@@ -8,8 +8,8 @@ interface Props {
 const { show } = Astro.props;
 ---
 
-<div>
-  {show.title}
+<div class="card">
+  <b>{show.title}</b>
   <span>{[show.where, show.when].filter(Boolean).join(', ')}</span>
   {show.tickets && (
     <span>
