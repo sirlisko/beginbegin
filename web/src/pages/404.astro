@@ -4,7 +4,7 @@ import Layout from '../layouts/Layout.astro';
 import { background } from '../lib/background';
 ---
 
-<Layout title="Page not found" description="This page does not exist.">
+<Layout title="Page not found" description="This page does not exist." noindex>
   <main class="box" style={await background(photo)}>
     <div>
       <h1>Page not found</h1>

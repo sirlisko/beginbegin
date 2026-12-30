@@ -6,10 +6,10 @@ import '../styles/layout.css';
 interface Props {
   title: string;
   description: string;
+  noindex?: boolean;
 }
 
-const { title } = Astro.props;
-const description = Astro.props.description.replace(/\s+/g, ' ');
+const { title, description, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const preview = await getImage({
   src: photo,
@@ -41,7 +41,11 @@ const fullTitle = `${title} | begin:begin`;
       content="Feast performed outdoors in front of an audience at dusk"
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="canonical" href={canonical} />
+    {noindex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <link rel="canonical" href={canonical} />
+    )}
     <meta name="theme-color" content="#b2f87a" />
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
