@@ -13,7 +13,14 @@ const { title, subtitle, trailer, nextShow } = Astro.props;
 ---
 
 <section class="hero">
-  <video class="video" playsinline autoplay muted loop>
+  <video
+    class="video"
+    poster="/hero-poster.webp"
+    playsinline
+    autoplay
+    muted
+    loop
+  >
     <source src="/hero.mp4" type="video/mp4" />
   </video>
   <h1 class="title">
