@@ -10,5 +10,5 @@ export async function background(photo: ImageMetadata): Promise<string> {
     format: 'webp',
     quality: 70,
   });
-  return `background-image: url("${src}")`;
+  return `--photo: url("${src}")`;
 }

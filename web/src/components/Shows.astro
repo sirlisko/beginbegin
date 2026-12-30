@@ -15,8 +15,8 @@ const nextBackground = next.length > 0 && (await background(nextPhoto));
 ---
 
 {next.length > 0 && (
-  <section class="box box--next-shows" style={nextBackground}>
-    <div class="rotate">
+  <section id="shows" class="box" style={nextBackground}>
+    <div class="panel">
       <h2>Next shows</h2>
       {next.map((show) => (
         <ShowItem show={show} />
@@ -24,11 +24,23 @@ const nextBackground = next.length > 0 && (await background(nextPhoto));
     </div>
   </section>
 )}
-<section class="box box--past-shows" style={await background(pastPhoto)}>
-  <div>
+<section
+  id={next.length > 0 ? 'past-shows' : 'shows'}
+  class="box box--right past"
+  style={await background(pastPhoto)}
+>
+  <div class="panel panel--alt">
     <h2>Past shows</h2>
     {past.map((show) => (
       <ShowItem show={show} />
     ))}
   </div>
 </section>
+
+<style>
+  .past {
+    @media (max-width: 1000px) {
+      --focus: 20% 8%;
+    }
+  }
+</style>

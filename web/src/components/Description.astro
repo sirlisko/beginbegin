@@ -1,0 +1,42 @@
+---
+import photo from '../assets/photos/description.jpg';
+import { background } from '../lib/background';
+
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+---
+
+<section id="projects" class="box description" style={await background(photo)}>
+  <div class="panel">
+    <p class="card">{text}</p>
+  </div>
+</section>
+
+<style>
+  .description {
+    @media (max-width: 1000px) {
+      --focus: 66% 8%;
+    }
+  }
+
+  .panel {
+    @media (min-width: 721px) {
+      width: min(600px, 100%);
+    }
+  }
+
+  .card {
+    padding: 1.875rem 2rem;
+    font-size: 1.5625rem;
+    line-height: 1.42;
+    text-wrap: pretty;
+
+    @media (max-width: 720px) {
+      padding: 1.25rem;
+      font-size: 1.3125rem;
+    }
+  }
+</style>

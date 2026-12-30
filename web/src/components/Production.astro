@@ -12,22 +12,36 @@ const { director, writer, costumes } = Astro.props;
 
 <section
   id="production"
-  class="box box--production"
+  class="box box--right production"
   style={await background(photo)}
 >
-  <div>
+  <div class="panel">
     <h2>Production</h2>
-    <div>
+    <div class="card">
       <span>Director</span>
-      {director}
+      <b>{director}</b>
     </div>
-    <div>
+    <div class="card">
       <span>Writer</span>
-      {writer}
+      <b>{writer}</b>
     </div>
-    <div>
+    <div class="card">
       <span>Costumes</span>
-      {costumes}
+      <b>{costumes}</b>
     </div>
   </div>
 </section>
+
+<style>
+  .production {
+    @media (max-width: 1000px) {
+      --focus: 30% 8%;
+    }
+  }
+
+  .panel {
+    @media (min-width: 721px) {
+      width: min(430px, 100%);
+    }
+  }
+</style>
