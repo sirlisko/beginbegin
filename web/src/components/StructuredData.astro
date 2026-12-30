@@ -1,0 +1,49 @@
+---
+import logo from '../assets/logo.png';
+import preview from '../assets/social-preview.jpg';
+import type { SiteContent } from '../lib/sanity';
+import { FACEBOOK, INSTAGRAM } from '../lib/social';
+
+type Props = Pick<SiteContent, 'settings' | 'production' | 'cast'>;
+
+const { settings, production, cast } = Astro.props;
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const company = { '@id': absolute('/#company') };
+
+const data = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'TheaterGroup',
+      ...company,
+      name: 'begin:begin',
+      url: absolute('/'),
+      logo: absolute(logo.src),
+      sameAs: [INSTAGRAM, FACEBOOK],
+    },
+    {
+      '@type': 'WebSite',
+      name: 'begin:begin',
+      url: absolute('/'),
+      inLanguage: 'en-GB',
+      publisher: company,
+    },
+    {
+      '@type': 'Play',
+      name: settings.title,
+      alternativeHeadline: settings.subtitle,
+      description: settings.description.replace(/\s+/g, ' '),
+      url: absolute('/'),
+      image: absolute(preview.src),
+      inLanguage: 'en-GB',
+      author: { '@type': 'Person', name: production.writer },
+      producer: company,
+      character: cast.map(({ role }) => ({ '@type': 'Person', name: role })),
+    },
+  ],
+};
+// A "</script>" in CMS text would otherwise close the tag early.
+const json = JSON.stringify(data).replaceAll('<', '\\u003c');
+---
+
+<script is:inline type="application/ld+json" set:html={json} />

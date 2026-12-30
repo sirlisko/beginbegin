@@ -9,6 +9,7 @@ import Manifesto from '../components/Manifesto.astro';
 import Production from '../components/Production.astro';
 import Reviews from '../components/Reviews.astro';
 import Shows from '../components/Shows.astro';
+import StructuredData from '../components/StructuredData.astro';
 import Layout from '../layouts/Layout.astro';
 import { background } from '../lib/background';
 import { getContent } from '../lib/sanity';
@@ -22,6 +23,7 @@ const description = `Six of Shakespeare’s women step off the page and meet for
 ---
 
 <Layout title={title} description={description}>
+  <StructuredData settings={settings} production={production} cast={cast} />
   <Header />
   <main>
     <Hero {...settings} nextShow={nextShows[0]} />
